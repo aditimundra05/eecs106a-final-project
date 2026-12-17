@@ -3,21 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EECS 106A Final Project</title>
+    <title>Symphony #7e | EECS 106A Final Project\nGroup 3</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>EECS 106A Final Project</h1>
+    <!-- <header class="masthead">
+        <h1>Symphony #7e</h1>
+        <p class="course">EECS 106A Final Project</p>
+    </header> -->
+
+    <header class="masthead">
+    <h1>Symphony #7e</h1>
+    <p class="course">Team #3</p>
+    <p class="course">EECS 106A Final Project</p>
+    <p class="course">Aditi Mundra, Celine Tan, Katie Wang, Zeel Bhayani</p>
+    </header>
 
     <nav class="tabs" role="tablist">
-        <button type="button" role="tab" id="tab-introduction" aria-controls="introduction" aria-selected="true">Introduction</button>
-        <button type="button" role="tab" id="tab-design" aria-controls="design" aria-selected="false">Design</button>
-        <button type="button" role="tab" id="tab-implementation" aria-controls="implementation" aria-selected="false">Implementation</button>
-        <button type="button" role="tab" id="tab-results" aria-controls="results" aria-selected="false">Results</button>
-        <button type="button" role="tab" id="tab-conclusion" aria-controls="conclusion" aria-selected="false">Conclusion</button>
-        <button type="button" role="tab" id="tab-team" aria-controls="team" aria-selected="false">Team</button>
-        <button type="button" role="tab" id="tab-additional-materials" aria-controls="additional-materials" aria-selected="false">Additional Materials</button>
+        <button type="button" role="tab" id="tab-introduction" aria-controls="introduction" aria-selected="true"><span class="cap" aria-hidden="true"></span>Introduction</button>
+        <button type="button" role="tab" id="tab-design" aria-controls="design" aria-selected="false"><span class="cap" aria-hidden="true"></span>Design</button>
+        <button type="button" role="tab" id="tab-implementation" aria-controls="implementation" aria-selected="false"><span class="cap" aria-hidden="true"></span>Implementation</button>
+        <button type="button" role="tab" id="tab-results" aria-controls="results" aria-selected="false"><span class="cap" aria-hidden="true"></span>Results</button>
+        <button type="button" role="tab" id="tab-conclusion" aria-controls="conclusion" aria-selected="false"><span class="cap" aria-hidden="true"></span>Conclusion</button>
+        <button type="button" role="tab" id="tab-team" aria-controls="team" aria-selected="false"><span class="cap" aria-hidden="true"></span>Team</button>
+        <button type="button" role="tab" id="tab-additional-materials" aria-controls="additional-materials" aria-selected="false"><span class="cap" aria-hidden="true"></span>Additional Materials</button>
     </nav>
+
+    <main>
 
     <section class="tab-panel" id="introduction" role="tabpanel" aria-labelledby="tab-introduction">
         <h2>1. Introduction</h2>
@@ -54,6 +68,13 @@
         <h3>(c) What design choices did you make when you formulated your design? What trade-offs did you have to make?</h3>
         <div class="answer">
             <!-- Write your answer here -->
+             One of the major design decisions we had to make was figuring out how to convey a sequence to the robot 
+             for it to play. Our initial idea, and the simplest to implement, was using a keyboard to type out a
+             sequence of characters, with characters corresponding to certain notes. We then wanted to challenge ourselves
+             to implement something more difficult, so we decided to try using a camera and implement gesture recognition.
+             We were able to build off of Google's MediaPipe infrastructure to implement enough hand gestures to span all
+             possible buttons. This came at the cost of speed, since gesturing each move took more time than just typing it
+             in, but made the project more technically developed.
         </div>
 
         <h3>(d) How do these design choices impact how well the project meets design criteria that would be encountered in a real engineering application, such as robustness, durability, and efficiency?</h3>
@@ -162,6 +183,8 @@
         </div>
     </section>
 
+    </main>
+
     <script>
         const tabs = document.querySelectorAll('.tabs button');
 
@@ -179,10 +202,43 @@
             const id = tab.getAttribute('aria-controls');
             history.replaceState(null, '', '#' + id);
             showSection(id);
+            const top = document.querySelector('.tabs').offsetTop;
+            if (window.scrollY > top) window.scrollTo(0, top);
         }));
 
         window.addEventListener('hashchange', () => showSection(location.hash.slice(1)));
         showSection(location.hash.slice(1));
+    </script>
+    <script>
+        // Background bubbles: random start, then slow random drifting
+        const layer = document.createElement('div');
+        layer.className = 'bubbles';
+        layer.setAttribute('aria-hidden', 'true');
+        document.body.prepend(layer);
+
+        const colors = ['#7c4ddb', '#f08324', '#d93a45', '#f2c318', '#e8599a', '#239d5b', '#2877d8'];
+        const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const spot = () => `translate(calc(${Math.random() * 100}vw - 50%), calc(${Math.random() * 100}vh - 50%))`;
+
+        function drift(bubble) {
+            const next = spot();
+            const move = bubble.animate(
+                [{ transform: bubble.style.transform }, { transform: next }],
+                { duration: 30000 + Math.random() * 30000, easing: 'ease-in-out' }
+            );
+            bubble.style.transform = next;
+            move.onfinish = () => drift(bubble);
+        }
+
+        for (let i = 0; i < 14; i++) {
+            const bubble = document.createElement('span');
+            const size = 80 + Math.random() * 220;
+            bubble.style.width = bubble.style.height = size + 'px';
+            bubble.style.background = colors[i % colors.length];
+            bubble.style.transform = spot();
+            layer.append(bubble);
+            if (!still) drift(bubble);
+        }
     </script>
 </body>
 </html>
