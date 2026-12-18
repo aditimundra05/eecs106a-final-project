@@ -36,13 +36,17 @@
     <section class="tab-panel" id="introduction" role="tabpanel" aria-labelledby="tab-introduction">
         <h2>1. Introduction</h2>
 
-        <h3>(a) Describe the end goal of your project.</h3>
+        <h3>End Goal</h3>
         <div class="answer">
+            <figure class="sidebar-figure">
+                <img src="buttons_web.jpg" alt="The eight colored sound buttons in two rows on a table">
+                <figcaption>The eight sound buttons the arm plays</figcaption>
+            </figure>
             We built a robot "orchestra" on a UR7e arm. The arm presses colored sound buttons, and each button plays a single instrument backing track (72 bpm, 3/4 time). 
             A person composes a song live with two hands in front of a webcam, or on a website, and the arm plays it back in time with the music.
         </div>
 
-        <h3>(b) Why is this an interesting project? What interesting problems do you need to solve to make your solution work?</h3>
+        <h3>Why is this an interesting project? What interesting problems do you need to solve to make your solution work?</h3>
         <div class="answer">
         <p>There are a few different challenges that make this project interesting:</p>
         <ul>
@@ -52,7 +56,7 @@
         </ul>
         </div>
 
-        <h3>(c) In what real-world robotics applications could the work from your project be useful?</h3>
+        <h3>Real-World Applications</h3>
         <div class="answer">
         There are a couple of real-world uses for different parts of this project. The perception and pressing part applies to any task where a robot has to find a control it wasn't told the position of and press it, such as elevator buttons, control panels, or touchscreens. 
         The arm can use force sensing to stop on contact instead of pushing too hard.
@@ -66,18 +70,22 @@
     <section class="tab-panel" id="design" role="tabpanel" aria-labelledby="tab-design">
         <h2>2. Design</h2>
 
-        <h3>(a) What design criteria must your project meet? What is the desired functionality?</h3>
+        <h3>Design Criteria</h3>
         <div class="answer">
             <!-- Write your answer here -->
         </div>
 
-        <h3>(b) Describe the design you chose.</h3>
+        <h3>Chosen Design</h3>
         <div class="answer">
             <!-- Write your answer here -->
         </div>
 
-        <h3>(c) What design choices did you make when you formulated your design? What trade-offs did you have to make?</h3>
+        <h3>Design Choices and Trade-offs</h3>
         <div class="answer">
+            <figure class="sidebar-figure">
+                <img src="robot_buttons_web.jpg" alt="The UR7e arm pressing the yellow button">
+                <figcaption>The UR7e arm pressing a button</figcaption>
+            </figure>
             <!-- Write your answer here -->
              One of the major design decisions we had to make was figuring out how to convey a sequence to the robot 
              for it to play. Our initial idea, and the simplest to implement, was using a keyboard to type out a
@@ -88,7 +96,7 @@
              in, but made the project more technically developed.
         </div>
 
-        <h3>(d) How do these design choices impact how well the project meets design criteria that would be encountered in a real engineering application, such as robustness, durability, and efficiency?</h3>
+        <h3>Robustness, Durability, and Efficiency</h3>
         <div class="answer">
             <!-- Write your answer here -->
         </div>
@@ -97,17 +105,17 @@
     <section class="tab-panel" id="implementation" role="tabpanel" aria-labelledby="tab-implementation">
         <h2>3. Implementation</h2>
 
-        <h3>(a) Describe any hardware you used or built. Illustrate with pictures and diagrams.</h3>
+        <h3>Hardware</h3>
         <div class="answer">
             <!-- Write your answer here -->
         </div>
 
-        <h3>(b) What parts did you use to build your solution?</h3>
+        <h3>Parts</h3>
         <div class="answer">
             <!-- Write your answer here -->
         </div>
 
-        <h3>(c) Describe any software you wrote in detail. Illustrate with diagrams, flow charts, and/or other appropriate visuals. This includes launch files, URDFs, etc.</h3>
+        <h3>Software</h3>
         <div class="answer">
             All of our code is in one repo split into a perception package and a planning package. In perception, hand_tracker runs MediaPipe Hands to get 21 landmarks per hand, and gestures decides which fingers are extended by comparing landmark distances. 
             We wrote our own finger rules on top of MediaPipe, which let us add gestures like thumb+pinky. The right hand picks the button (1, 2 or 4 fingers, open palm for 5, thumb+pinky for 6, thumb+index+pinky for 8) and the left hand's fingers set how many beats it lasts. 
@@ -128,7 +136,7 @@
             </figure>
         </div>
 
-        <h3>(d) How does your complete system work? Describe each step.</h3>
+        <h3>How the System Works</h3>
         <div class="answer">
             We start by moving the arm to a viewing pose where the camera can see all the buttons, then launch bringup. The color detector segments each button, finds its 3D point in the point cloud, and transforms it into the base_link frame, while the tag detector does the same for button 4. 
             Any position outside the workspace box is rejected. A person then builds a song with the right hand choosing buttons and the left hand setting beat lengths, or on the website, and either way the result is a score of a bpm plus a list of [button, beats]. 
@@ -136,85 +144,69 @@
             For every button, MoveIt computes inverse kinematics for a hover pose and plans the travel, and the press itself is a straight Cartesian line down and back up. 
             MoveIt also computes the travel time from the distance and joint limits. We then round the corners with a quadratic Bézier blend so the arm doesn't stop at each button, and stretch the timing to fit the schedule. 
             Finally, the arm runs the whole song as one trajectory through the controller.
+        </div>
     </section>
 
     <section class="tab-panel" id="results" role="tabpanel" aria-labelledby="tab-results">
         <h2>4. Results</h2>
 
-        <h3>(a) How well did your project work? What tasks did it perform?</h3>
+        <h3>Performance</h3>
         <div class="answer">
             <!-- Write your answer here -->
         </div>
 
-        <h3>(b) Illustrate with pictures and at least one video.</h3>
+        <h3>Demo Video</h3>
         <div class="answer">
-            <!-- Write your answer here -->
+            <figure class="video-container">
+                <video controls playsinline preload="metadata" src="demo_web.mp4"></video>
+                <figcaption>Demo video</figcaption>
+            </figure>
         </div>
     </section>
 
     <section class="tab-panel" id="conclusion" role="tabpanel" aria-labelledby="tab-conclusion">
         <h2>5. Conclusion</h2>
 
-        <h3>(a) Discuss your results. How well did your finished solution meet your design criteria?</h3>
+        <h3>Discussion of Results</h3>
         <div class="answer">
             <!-- Write your answer here -->
         </div>
 
-        <h3>(b) Did you encounter any particular difficulties?</h3>
+        <h3>Difficulties</h3>
         <div class="answer">
             Most of our difficulties came from perception and timing. The playback was off-beat at first, and it took us a while to realize the UR pendant speed slider was scaling the planned timeline. We fixed it by converting the tempo to match the slider setting. 
             Color segmentation was also harder than expected, because some colors overlapped with each other and with the background, and white in particular worked in the calibration tool but didn't show up correctly in the point cloud, so we switched button 4 to ArUco tag 23. 
         </div>
 
-        <h3>(c) Does your solution have any flaws or hacks? What improvements would you make if you had additional time?</h3>
+        <h3>Flaws and Future Improvements</h3>
         <div class="answer">
-            <!-- Write your answer here -->
+            <p>If we had more time, we would first have the robot set up the optimal layout for the buttons as an extension of the project. Instead of relying on where we place the buttons, it would move them into the best positions for each song, choosing an end effector position suited to moving them, so that the buttons played one after another are close together and travel time is shorter. This would enable the robot to play faster and more complex songs as well. We would also like to add audio input, so a person could hum or play a melody and the robot would play it back using the configured buttons. Finally, we would push the timing further by trying songs that are faster or more syncopated.</p>
         </div>
     </section>
 
     <section class="tab-panel" id="team" role="tabpanel" aria-labelledby="tab-team">
         <h2>6. Team</h2>
 
-        <h3>(a) Include names and short bios of each member of your project group.</h3>
+        <h3>Team Members</h3>
         <div class="answer">
-            Katie is a undergraduate studying EECS and pure math and is interested in learning and control for safe, reliable autonomous systems.
+            <p>Katie is a undergraduate studying EECS and pure math and is interested in learning and control for safe, reliable autonomous systems.</p>
+            <p>Aditi is an undergraduate studying EECS, and she's interested in computer vision and computational theory.</p>
         </div>
 
-        <h3>(b) Describe the major contributions of each team member.</h3>
+        <h3>Contributions</h3>
         <div class="answer">
-            Katie's main contributions were perception and calibration, including the color detection, the calibration tool, and the switch to an ArUco tag for button 4. 
+            <p>Katie's main contributions were perception and calibration, including the color detection, the calibration tool, and the switch to an ArUco tag for button 4. 
             She also came up with the ideas for the planning and timing and helped develop them, and she came up with and built the interactive website. 
-            She helped with the testing and debugging, especially finding why the playback wasn't staying on the beat and why the color calibration failed on certain buttons.
+            She helped with the testing and debugging, especially finding why the playback wasn't staying on the beat and why the color calibration failed on certain buttons.</p>
+            <p>Aditi's main contributions were tuning the robot with various press speeds and force magnitudes to find settings that pressed each button reliably, as well as brainstorming parts of the project like orchestral music composition and improved planning. She also helped develop and test the hand gestures used to compose songs.</p>
         </div>
     </section>
 
     <section class="tab-panel" id="additional-materials" role="tabpanel" aria-labelledby="tab-additional-materials">
         <h2>7. Additional Materials</h2>
 
-        <h3>(a) Code, URDFs, and launch files you wrote.</h3>
-        <div class="answer">
-            <!-- Write your answer here -->
-        </div>
-
-        <h3>(b) CAD models for any hardware you designed.</h3>
-        <div class="answer">
-            <!-- Write your answer here -->
-        </div>
-
-        <h3>(c) Data sheets for components used in your system.</h3>
-        <div class="answer">
-            <!-- Write your answer here -->
-        </div>
-
-        <h3>(d) Any additional videos, images, or data from your finished solution.</h3>
-        <div class="answer">
-            <!-- Write your answer here -->
-        </div>
-
-        <h3>(e) Links to other public sites (e.g., GitHub), if that is where your files are stored.</h3>
-        <div class="answer">
-            <!-- Write your answer here -->
-        </div>
+        <p>Our code, URDFs, and launch files are all written in this GitHub repo:
+        <a href="https://github.com/celineltan/106a-final-project">https://github.com/celineltan/106a-final-project</a></p>
     </section>
 
     </main>
