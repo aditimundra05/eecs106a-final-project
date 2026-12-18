@@ -38,17 +38,28 @@
 
         <h3>(a) Describe the end goal of your project.</h3>
         <div class="answer">
-            <!-- Write your answer here -->
+            We built a robot "orchestra" on a UR7e arm. The arm presses colored sound buttons, and each button plays a single instrument backing track (72 bpm, 3/4 time). 
+            A person composes a song live with two hands in front of a webcam, or on a website, and the arm plays it back in time with the music.
         </div>
 
         <h3>(b) Why is this an interesting project? What interesting problems do you need to solve to make your solution work?</h3>
         <div class="answer">
-            <!-- Write your answer here -->
+        <p>There are a few different challenges that make this project interesting:</p>
+        <ul>
+            <li><strong>Finding buttons without putting markers everywhere.</strong> We use a wrist camera to locate buttons in 3D. Most are detected using color in a RealSense point cloud, while one uses an ArUco tag. Since the buttons can be placed in different locations, the system doesn't rely on fixed positions.</li>
+            <li><strong>Turning gestures into music.</strong> One hand selects which button to press, while the other determines how many beats to hold it. The system has to recognize both gestures reliably using a webcam.</li>
+            <li><strong>Getting the timing right.</strong> It's not enough for the robot to reach the correct button because it also needs to press it on the right beat. Since travel time depends on the distance between buttons, motion planning, and the robot's speed, we plan the entire song as one timed trajectory before execution.</li>
+        </ul>
         </div>
 
         <h3>(c) In what real-world robotics applications could the work from your project be useful?</h3>
         <div class="answer">
-            <!-- Write your answer here -->
+        There are a couple of real-world uses for different parts of this project. The perception and pressing part applies to any task where a robot has to find a control it wasn't told the position of and press it, such as elevator buttons, control panels, or touchscreens. 
+        The arm can use force sensing to stop on contact instead of pushing too hard.
+        The gesture interface is useful for assistive robotics, where someone with limited mobility could control a household arm with simple hand signals and no controller. It also works where touching equipment or giving voice commands isn't easy, like sterile labs or noisy sites.
+        The timing work applies to time-sensitive tasks, where an action has to happen at an exact moment instead of just being done quickly. 
+        In a lab, for example, a titration or other chemical procedure can depend on adding a reagent at precise times, so a robot has to plan its motion around that schedule. 
+        The same idea applies on a conveyor, where a robot has to reach each item as it passes, and in live performance robotics, where robots play instruments or join choreographed shows.
         </div>
     </section>
 
@@ -98,13 +109,33 @@
 
         <h3>(c) Describe any software you wrote in detail. Illustrate with diagrams, flow charts, and/or other appropriate visuals. This includes launch files, URDFs, etc.</h3>
         <div class="answer">
-            <!-- Write your answer here -->
+            All of our code is in one repo split into a perception package and a planning package. In perception, hand_tracker runs MediaPipe Hands to get 21 landmarks per hand, and gestures decides which fingers are extended by comparing landmark distances. 
+            We wrote our own finger rules on top of MediaPipe, which let us add gestures like thumb+pinky. The right hand picks the button (1, 2 or 4 fingers, open palm for 5, thumb+pinky for 6, thumb+index+pinky for 8) and the left hand's fingers set how many beats it lasts. 
+            two_hand_reader and sequence turn those readings into a timed score, with an open palm to start and stop and both palms to cancel, and sequence_node publishes the score on /sequence. 
+            In planning, color_detector does HSV segmentation on the camera image, looks up the matching 3D points in the RealSense point cloud, and publishes each button's position. 
+            aruco_detector finds tag 23 and computes its pose with solvePnP, which gives us button 4, and calibrate_colors is a click-to-sample tool that saves color ranges to colors.yaml. 
+            play_node and timeline schedule the song and build the trajectory, motion wraps MoveIt for inverse kinematics, joint planning and Cartesian paths, and blend and trajectory_utils round the corners and scale the timing. 
+            press_node is a single-button version that uses the wrist force sensor to stop on contact. bringup.launch.py starts the RealSense, MoveIt, TF, and both detectors. 
+            Finally, web/server.py and web/index.html form a website where people drag measures into a sequence and publish it to /sequence the same way the gestures do.
+            <figure>
+            <img src="software_diagram.png" alt="ROS 2 node and topic diagram of the system" style="max-width:100%;">
+            <figcaption>
+                <strong>Figure 1.</strong> Software architecture. Purple boxes are code we wrote; gray boxes are existing ROS software and hardware.
+                Hand gestures from the webcam or the website produce a score on <code>/sequence</code>. The wrist RealSense camera feeds
+                <code>color_detector</code> and <code>aruco_detector</code>, which publish each button's position. <code>play</code> combines
+                the score and button positions, uses MoveIt to plan one timed trajectory, and sends it to the UR driver.
+            </figcaption>
+            </figure>
         </div>
 
         <h3>(d) How does your complete system work? Describe each step.</h3>
         <div class="answer">
-            <!-- Write your answer here -->
-        </div>
+            We start by moving the arm to a viewing pose where the camera can see all the buttons, then launch bringup. The color detector segments each button, finds its 3D point in the point cloud, and transforms it into the base_link frame, while the tag detector does the same for button 4. 
+            Any position outside the workspace box is rejected. A person then builds a song with the right hand choosing buttons and the left hand setting beat lengths, or on the website, and either way the result is a score of a bpm plus a list of [button, beats]. 
+            play converts the beats to seconds and schedules each press so it lands on its beat, which means each press starts at the beat time minus the press duration. 
+            For every button, MoveIt computes inverse kinematics for a hover pose and plans the travel, and the press itself is a straight Cartesian line down and back up. 
+            MoveIt also computes the travel time from the distance and joint limits. We then round the corners with a quadratic Bézier blend so the arm doesn't stop at each button, and stretch the timing to fit the schedule. 
+            Finally, the arm runs the whole song as one trajectory through the controller.
     </section>
 
     <section class="tab-panel" id="results" role="tabpanel" aria-labelledby="tab-results">
@@ -131,7 +162,8 @@
 
         <h3>(b) Did you encounter any particular difficulties?</h3>
         <div class="answer">
-            <!-- Write your answer here -->
+            Most of our difficulties came from perception and timing. The playback was off-beat at first, and it took us a while to realize the UR pendant speed slider was scaling the planned timeline. We fixed it by converting the tempo to match the slider setting. 
+            Color segmentation was also harder than expected, because some colors overlapped with each other and with the background, and white in particular worked in the calibration tool but didn't show up correctly in the point cloud, so we switched button 4 to ArUco tag 23. 
         </div>
 
         <h3>(c) Does your solution have any flaws or hacks? What improvements would you make if you had additional time?</h3>
@@ -145,12 +177,14 @@
 
         <h3>(a) Include names and short bios of each member of your project group.</h3>
         <div class="answer">
-            <!-- Write your answer here -->
+            Katie is a undergraduate studying EECS and pure math and is interested in learning and control for safe, reliable autonomous systems.
         </div>
 
         <h3>(b) Describe the major contributions of each team member.</h3>
         <div class="answer">
-            <!-- Write your answer here -->
+            Katie's main contributions were perception and calibration, including the color detection, the calibration tool, and the switch to an ArUco tag for button 4. 
+            She also came up with the ideas for the planning and timing and helped develop them, and she came up with and built the interactive website. 
+            She helped with the testing and debugging, especially finding why the playback wasn't staying on the beat and why the color calibration failed on certain buttons.
         </div>
     </section>
 
