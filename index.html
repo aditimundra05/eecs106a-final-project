@@ -28,6 +28,7 @@
         <button type="button" role="tab" id="tab-results" aria-controls="results" aria-selected="false"><span class="cap" aria-hidden="true"></span>Results</button>
         <button type="button" role="tab" id="tab-conclusion" aria-controls="conclusion" aria-selected="false"><span class="cap" aria-hidden="true"></span>Conclusion</button>
         <button type="button" role="tab" id="tab-team" aria-controls="team" aria-selected="false"><span class="cap" aria-hidden="true"></span>Team</button>
+        <button type="button" role="tab" id="tab-demo" aria-controls="demo" aria-selected="false"><span class="cap" aria-hidden="true"></span>Interactive Demo</button>
         <button type="button" role="tab" id="tab-additional-materials" aria-controls="additional-materials" aria-selected="false"><span class="cap" aria-hidden="true"></span>Additional Materials</button>
     </nav>
 
@@ -186,6 +187,13 @@
             She also came up with the ideas for the planning and timing and helped develop them, and she came up with and built the interactive website. 
             She helped with the testing and debugging, especially finding why the playback wasn't staying on the beat and why the color calibration failed on certain buttons.
         </div>
+    </section>
+
+    <section class="tab-panel" id="demo" role="tabpanel" aria-labelledby="tab-demo">
+        <h2>Interactive Demo</h2>
+        <p>Build a sequence by placing measures, preview it with the real audio clips, and see the score the robot would receive.
+        On this page it is preview only; on the lab computer the same page sends the score to the arm.</p>
+        <iframe src="demo/index.html" title="Interactive sequence builder" style="width:100%; height:80vh; border:1px solid #ddd; border-radius:8px;"></iframe>
     </section>
 
     <section class="tab-panel" id="additional-materials" role="tabpanel" aria-labelledby="tab-additional-materials">

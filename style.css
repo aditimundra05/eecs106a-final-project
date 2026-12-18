@@ -23,6 +23,7 @@ h1 { font-size: clamp(2.75rem, 9vw, 4.5rem); letter-spacing: -.035em; margin: 0;
 #tab-results, #results { --c: #f2c318; }
 #tab-conclusion, #conclusion { --c: #e8599a; }
 #tab-team, #team { --c: #239d5b; }
+#tab-demo, #demo { --c: #00a6a6; }
 #tab-additional-materials, #additional-materials { --c: #2877d8; }
 
 main { padding-top: 3.5rem; padding-bottom: 5rem; }
