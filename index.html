@@ -136,6 +136,27 @@
             </figure>
         </div>
 
+        <h3>Hand Gesture Recognition</h3>
+        <div class="answer">
+            <p>We built our gesture input on Google's MediaPipe. Its built-in Gesture Recognizer only knows a small set of poses (Figure 2), which was not enough to cover all of our buttons and note lengths. We added new gestures using the hand landmarks: MediaPipe tracks 21 points on each hand (Figure 3), and we converted the location of points into specific gestures. For example, to decide whether a finger is raised, we compare two distances: from the wrist to the fingertip, and from the wrist to the finger's middle joint. If the fingertip is clearly farther away, the finger is counted as raised. The thumb bends sideways, so for it we measure from the base of the pinky instead. Because these checks only use distances between points on the hand, they work for both hands, even when a hand is tilted. The numbers 1 to 5 are simply the count of raised fingers, while higher numbers use specific finger combinations:</p>
+            <ul>
+                <li><strong>6:</strong> thumb and pinky</li>
+                <li><strong>7:</strong> index finger and pinky</li>
+                <li><strong>8:</strong> thumb, index finger, and pinky</li>
+            </ul>
+            <p>The right hand chooses the button and the left hand chooses the number of measures. One open palm starts or stops a recording, and two open palms cancel it. To avoid accidental inputs, a gesture must be held for several frames in a row, and both hands must return to fists or leave the frame before the next one is accepted.</p>
+            <div class="figure-pair">
+                <figure>
+                    <img src="mediapipe_gestures.png" alt="The built-in MediaPipe gestures, including closed fist, open palm, pointing up, victory and I love you">
+                    <figcaption><strong>Figure 2.</strong> MediaPipe's built-in gestures. Image: Google MediaPipe documentation.</figcaption>
+                </figure>
+                <figure>
+                    <img src="hand_landmarks.png" alt="The 21 hand landmarks, numbered from the wrist at 0 to the pinky tip at 20">
+                    <figcaption><strong>Figure 3.</strong> The 21 MediaPipe hand landmarks. Image: Google MediaPipe documentation.</figcaption>
+                </figure>
+            </div>
+        </div>
+
         <h3>How the System Works</h3>
         <div class="answer">
             We start by moving the arm to a viewing pose where the camera can see all the buttons, then launch bringup. The color detector segments each button, finds its 3D point in the point cloud, and transforms it into the base_link frame, while the tag detector does the same for button 4. 

@@ -279,3 +279,9 @@ h3 { border-top: 0; padding-top: .5rem; }
 .sidebar-figure img { margin: 0 0 .4em; }
 .sidebar-figure figcaption { font-size: .85em; color: #586069; font-style: italic; }
 @media (max-width: 600px) { .sidebar-figure { float: none; width: auto; margin: 0 0 1em; } }
+
+/* Two figures side by side */
+.figure-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: end; }
+.figure-pair figure { margin: 1em 0; text-align: center; }
+.figure-pair figcaption { font-size: .85em; color: #586069; font-style: italic; }
+@media (max-width: 600px) { .figure-pair { grid-template-columns: 1fr; } }
