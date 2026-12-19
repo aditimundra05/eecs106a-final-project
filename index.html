@@ -75,7 +75,7 @@
         <div class="answer">
             We were inspired by the concept of a robot that could DJ, so at the most basic level, we wanted our project to allow us to direct the sounds
             that the robot produced, ideally using some sort of physical hardware that involved pushing buttons, moving sliders, and/or interacting with
-            a sound baord. We ultimately wanted to be able to produce music with it.
+            a sound board. We ultimately wanted to be able to produce music with it. We also wanted the resulting music to be properly timed and to follow a sensical rhythm.
         </div>
 
         <h3>Chosen Design</h3>
@@ -195,7 +195,8 @@
 
         <h3>Performance</h3>
         <div class="answer">
-            <!-- Write your answer here -->
+            In general, we find that our system is very reliable and performs well. We can use long sequences of hand gestures, and the robot reliably detects our hand gestures, and reliably presses each button in the desired sequence. The robot moves quickly and efficiently between 
+            buttons and properly times its movements to the desired BPM and playback cadence. 
         </div>
 
         <h3>Demo Video</h3>
@@ -212,7 +213,8 @@
 
         <h3>Discussion of Results</h3>
         <div class="answer">
-            <!-- Write your answer here -->
+            We belive that our final implementation fulfills our initial design criteria. The robot takes user input and reliably presses our buttons in an efficient and properly timed manner. We decided against against a more intricate soundboard
+            in favor of larger buttons in the interest of safety (as a soundboard's buttons and dials are generally quite small and can be fragile). 
         </div>
 
         <h3>Difficulties</h3>
@@ -223,7 +225,10 @@
 
         <h3>Flaws and Future Improvements</h3>
         <div class="answer">
-            <p>If we had more time, we would first have the robot set up the optimal layout for the buttons as an extension of the project. Instead of relying on where we place the buttons, it would move them into the best positions for each song, choosing an end effector position suited to moving them, so that the buttons played one after another are close together and travel time is shorter. This would enable the robot to play faster and more complex songs as well. We would also like to add audio input, so a person could hum or play a melody and the robot would play it back using the configured buttons. Finally, we would push the timing further by trying songs that are faster or more syncopated.</p>
+            <p>If we had more time, we would first have the robot set up the optimal layout for the buttons as an extension of the project. Instead of relying on where we place the buttons, it would move them into the best positions for each song, choosing an end effector position suited to moving them, so that the buttons played one after another are close together and travel time is shorter. This would enable the robot to play faster and more complex songs as well. We would also like to add audio input, so a person could hum or play a melody and the robot would play it back using the configured buttons. Finally, we would push the timing further by trying songs that are faster or more syncopated. 
+                Moreover, we faced a tradeoff between reliability and efficiency: to make our path more efficient, we cache button positions and follow a path that is planned while the robot is in the tuck position. To make our system more robust to button movement between button presses, we could have had the robot return to a tuck position and redetect buttons between presses, or we could have tried verifying 
+                button positions during trajectory execution with another camera.  
+            </p>
         </div>
     </section>
 
@@ -235,6 +240,7 @@
             <p>Katie is an undergraduate studying EECS and pure math and is interested in learning and control for safe, reliable autonomous systems.</p>
             <p>Aditi is an undergraduate studying EECS, and she's interested in computer vision and computational theory.</p>
             <p>Zeel is an undergraduate studying EECS and is interested in systems and control theory.</p>
+            <p>Celine is an undergraduate studying CS. She is interested in robot learning and robot foundation models.</p>
         </div>
 
         <h3>Contributions</h3>
@@ -246,6 +252,9 @@
             <p>Zeel's main contributions were debugging the cause of the gripper randomly locking up, speeding up the color detection portion of the projects, calibrating 
                 the arm's speed parameters to move quickly without being jerky, and testing the performance of the gesture recognition program. She also
                 helped with the test and debug process for the arm's trjectory and overall movement, which underwent many iterations.
+            </p>
+            <p>Celine's main contributions were to path planning and force sensing. She also helped with testing and debugging of perception and movement, and helped tune the robot movement and speed.
+                She also helped with project ideation. 
             </p>
         </div>
     </section>
